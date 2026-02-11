@@ -1,0 +1,25 @@
+# Pages HTML — cache court avec revalidation
+/*
+  X-Content-Type-Options: nosniff
+
+# Cache long pour les assets statiques (1 an, immutable) — doit être après /*
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Early Hints — accueil (Cloudflare 103 Early Hints)
+/
+  Link: </assets/css/global.css>; rel=preload; as=style
+  Link: </assets/css/components.css>; rel=preload; as=style
+
+# Early Hints — calculateurs
+/salaire-brut-net/*
+  Link: </assets/css/global.css>; rel=preload; as=style
+  Link: </assets/css/calculator.css>; rel=preload; as=style
+
+/simulation-credit-immobilier/*
+  Link: </assets/css/global.css>; rel=preload; as=style
+  Link: </assets/css/calculator.css>; rel=preload; as=style
+
+/frais-de-notaire/*
+  Link: </assets/css/global.css>; rel=preload; as=style
+  Link: </assets/css/calculator.css>; rel=preload; as=style
