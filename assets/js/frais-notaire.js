@@ -90,8 +90,6 @@
     deptTauxInfo: document.getElementById('dept-taux-info')
   };
 
-  var chart = null;
-
   /* ---- Calcul émoluments (barème proportionnel dégressif) ---- */
   function calculerEmoluments(prix) {
     var emoluments = 0;
@@ -193,68 +191,6 @@
       els.deptTauxInfo.textContent = deptInfoLabel;
     }
 
-    /* ---- Graphique ---- */
-    updateChart(dmto, emolumentsTTC, debours, csi);
-  }
-
-  /* ---- Graphique Chart.js ---- */
-  function updateChart(dmto, emoluments, debours, csi) {
-    var ctx = document.getElementById('notaire-chart');
-    if (!ctx) return;
-
-    var labels = ['Droits de mutation', 'Émoluments notaire', 'Débours', 'Contribution sécurité immo.'];
-    var data = [dmto, emoluments, debours, csi];
-    var colors = ['#000091', '#0063CB', '#C9191E', '#18753C'];
-
-    if (chart) {
-      chart.data.datasets[0].data = data;
-      chart.update('none');
-      return;
-    }
-
-    if (typeof Chart === 'undefined') {
-      setTimeout(function () { updateChart(dmto, emoluments, debours, csi); }, 200);
-      return;
-    }
-
-    chart = new Chart(ctx, {
-      type: 'doughnut',
-      data: {
-        labels: labels,
-        datasets: [{
-          data: data,
-          backgroundColor: colors,
-          borderWidth: 0,
-          hoverOffset: 6
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: true,
-        plugins: {
-          legend: {
-            position: 'bottom',
-            labels: {
-              padding: 16,
-              usePointStyle: true,
-              pointStyleWidth: 12,
-              font: { family: "'Inter', sans-serif", size: 12 }
-            }
-          },
-          tooltip: {
-            callbacks: {
-              label: function (context) {
-                var value = context.raw;
-                var total = context.dataset.data.reduce(function (a, b) { return a + b; }, 0);
-                var pct = ((value / total) * 100).toFixed(1);
-                return context.label + ' : ' + CF.formatCurrency(value) + ' (' + pct + ' %)';
-              }
-            }
-          }
-        },
-        cutout: '60%'
-      }
-    });
   }
 
   /* ---- Events ---- */
